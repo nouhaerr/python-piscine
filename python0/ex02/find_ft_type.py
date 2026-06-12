@@ -1,4 +1,4 @@
-def all_thing_is_obj(Object: any) -> int:
+def all_thing_is_obj(object: any) -> int:
 
     type_map = {
         list: "List",
@@ -7,12 +7,12 @@ def all_thing_is_obj(Object: any) -> int:
         dict: "Dict",
     }
 
-    obj_type = type(Object)
+    obj_type = type(object)
 
     if (obj_type in type_map):
         print(f"{type_map[obj_type]}: {obj_type}")
     elif (obj_type is str):
-        print(f"{Object} is in the kitchen: {Object.__class__}")
+        print(f"{object} is in the kitchen: {object.__class__}")
     else:
         print("Type not found")
     return 42
