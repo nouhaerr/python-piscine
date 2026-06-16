@@ -10,9 +10,9 @@ def ft_tqdm(lst: range) -> None:
     except OSError:
         term_width = 80
     # Reserve space for: "100%|" + "|" + " X/X"
-    bar_overhead = len(f"100%|") + len(f"| {total}/{total}")
+    bar_overhead = len("100%|") + len(f"| {total}/{total}")
     bar_width = term_width - bar_overhead
- 
+
     for i, item in enumerate(lst):
         filled = int(bar_width * (i + 1) / total)
         bar = "=" * filled + ">" if filled < bar_width else "=" * bar_width
