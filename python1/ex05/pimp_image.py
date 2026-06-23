@@ -1,5 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
 from PIL import Image
 
 
@@ -41,7 +40,7 @@ def ft_blue(array) -> np.ndarray:
 def ft_grey(array) -> np.ndarray:
     """Converts the image to greyscale using average of RGB channels."""
     result = array.copy().astype(float)
-    grey_array = np.mean(result, axis=2, keepdims=True)    
+    grey_array = np.mean(result, axis=2, keepdims=True)
     grey = np.squeeze(grey_array, axis=2)
     Image.fromarray(grey.astype(np.uint8)).show()
     return grey.astype(np.uint8)

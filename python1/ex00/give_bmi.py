@@ -1,16 +1,18 @@
 import numpy as np
 
 
-def give_bmi(height: list[int | float], weight: list[int | float]) -> list[int | float]:
+def give_bmi(height: list[int | float],
+             weight: list[int | float]) -> list[int | float]:
     """Calculate BMI from height and weight lists.
     BMI= weight/height^2. """
     try:
         h = np.array(height)
         w = np.array(weight)
         assert h.shape == w.shape, "Lists must have the same size"
-        assert all(isinstance(x, (int,float)) 
+        assert all(isinstance(x, (int, float))
                    for x in height + weight), "Values must be int or float"
-        assert (h > 0).all() and (w > 0).all(), "Height and weight must be positive"
+        assert (h > 0).all() and (w > 0).all(), \
+            "Height and weight must be positive"
         return [float(x) for x in w / h ** 2]
     except Exception as e:
         print(f"Error: {e}")

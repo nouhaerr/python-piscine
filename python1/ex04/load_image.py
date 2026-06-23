@@ -5,8 +5,8 @@ from PIL import Image
 def ft_load(path: str) -> np.ndarray:
     """Load a JPG/JPEG image and return its RGB pixel array."""
     try:
-        assert path.lower().endswith(('.jpg', '.jpeg')),\
-        "Only JPG/JPEG format is supported"
+        assert path.lower().endswith(('.jpg', '.jpeg')), \
+            "Only JPG/JPEG format is supported"
         img = Image.open(path).convert("RGB")
         arr = np.array(img)
         return arr

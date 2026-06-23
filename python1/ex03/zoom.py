@@ -4,7 +4,8 @@ from load_image import ft_load
 
 
 def zoom_image(arr: np.ndarray) -> np.ndarray:
-    """Zoom into the center of the image by slicing a 400x400 greyscale area."""
+    """Zoom into the center of the image
+        by slicing a 400x400 greyscale area."""
     h, w = arr.shape[0], arr.shape[1]
     cy, cx = h // 2, w // 2
     zoomed = arr[cy - 200:cy + 200, cx - 200:cx + 200, :1]
