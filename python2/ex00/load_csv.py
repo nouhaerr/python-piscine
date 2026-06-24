@@ -17,6 +17,7 @@ def load(path: str) -> pd.DataFrame:
         print(f"Error: {e}")
     return None
 
+
 def main():
     """Test load function with life expentacy dataset"""
     df = load("life_expectancy_years.csv")
