@@ -13,7 +13,7 @@ def give_bmi(height: list[int | float],
                    for x in height + weight), "Values must be int or float"
         assert (h > 0).all() and (w > 0).all(), \
             "Height and weight must be positive"
-        return [float(x) for x in w / h ** 2]
+        return (w / h ** 2).tolist()
     except Exception as e:
         print(f"Error: {e}")
         return []
@@ -23,7 +23,7 @@ def apply_limit(bmi: list[int | float], limit: int) -> list[bool]:
     """Return a list of booleans: True if bmi value is above the limit. """
     try:
         arr = np.array(bmi)
-        return [bool(x) for x in arr > limit]
+        return (arr > limit).tolist()
     except Exception as e:
         print(f"Error: {e}")
         return []
