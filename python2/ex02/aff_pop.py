@@ -8,7 +8,7 @@ def parse_population(value) -> float:
     if value.endswith("M"):
         return float(value[:-1]) * 1_000_000
     elif value.endswith("k"):
-        return float(value[:-1]) * 1_00
+        return float(value[:-1]) * 1_000
     elif value.endswith("B"):
         return float(value[:-1]) * 1_000_000_000
     return float(value)

@@ -22,6 +22,16 @@ def display_projection(year: str) -> None:
     plt.xlabel("Gross domestic product")
     plt.ylabel("Life Expectancy")
     plt.xscale("log")
+
+    # formatter pour afficher 300, 1k, 10k
+    def fmt(x, _):
+        """Format x axis labels with k suffix."""
+        if x >= 1000:
+            return f"{int(x/1000)}k"
+        return str(int(x))
+
+    plt.gca().xaxis.set_major_formatter(plt.FuncFormatter(fmt))
+    plt.xticks([300, 1000, 10000])  # force les ticks à ces valeurs
     plt.show()
 
 
