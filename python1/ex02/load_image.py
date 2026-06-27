@@ -22,7 +22,12 @@ def ft_load(path: str) -> np.ndarray:
 
 def main():
     """Test ft_load with a landscape image"""
+    print("\n      TEST 1\n")
     print(ft_load("landscape.jpg"))
+    print("\n      TEST 2\n")
+    print(ft_load("landscape.png"))
+    print("\n      TEST 3\n")
+    print(ft_load("../landscape.jpg"))
 
 
 if __name__ == "__main__":
