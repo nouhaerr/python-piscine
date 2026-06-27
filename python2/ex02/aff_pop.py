@@ -49,6 +49,8 @@ def main():
     """Compare Morocco vs France population"""
     try:
         display_population("Morocco", "France")
+    except KeyboardInterrupt:
+        pass
     except Exception as e:
         print(f"Error: {e}")
 

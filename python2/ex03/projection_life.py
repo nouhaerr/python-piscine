@@ -29,6 +29,8 @@ def main():
     """display life expectancy vs GDP scatter for year 1900"""
     try:
         display_projection("1900")
+    except KeyboardInterrupt:
+        pass
     except Exception as e:
         print(f"Error: {e}")
 

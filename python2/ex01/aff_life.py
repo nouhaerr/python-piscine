@@ -24,6 +24,8 @@ def main():
     """display life expectancy for Morocco (1337 Benguerir campus)"""
     try:
         display_life_expectancy("Morocco")
+    except KeyboardInterrupt:
+        pass
     except Exception as e:
         print(f"Error: {e}")
 
