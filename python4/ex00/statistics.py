@@ -3,7 +3,7 @@ from typing import Any
 
 def mean(data: tuple) -> float:
     """"Calculate the mean of a dataset"""
-    return sun(data) / len(data)
+    return sum(data) / len(data)
 
 
 def median(data: tuple) -> float:
@@ -18,11 +18,11 @@ def median(data: tuple) -> float:
         return float(sorted_data[mid])
 
 
-def quartile(data: tuple, q: float) -> float:
+def quartile(data: tuple) -> float:
     """Calculate the 25% and 75% quartiles of a dataset"""
     sorted_data = sorted(data)
     n = len(sorted_data)
- 
+
     # Q1 = médiane de la première moitié
     # Q3 = médiane de la deuxième moitié
     q1 = float(sorted_data[n // 4])
@@ -44,7 +44,8 @@ def variance(data: tuple) -> float:
 
 
 def ft_statistics(*args: Any, **kwargs: Any) -> None:
-    """Calculate the mean, median, quartiles, standard deviation, and variance of a dataset"""
+    """Calculate the mean, median, quartiles, standard deviation,
+    and variance of a dataset"""
     OPERATIONS = {
         "mean": mean,
         "median": median,
@@ -53,11 +54,11 @@ def ft_statistics(*args: Any, **kwargs: Any) -> None:
         "var": variance,
     }
     for stat_name in kwargs.values():
-        # Si aucune donnée OU si le nom de stat est inconnu = ERROR
+        # Si aucune donnée ou si le nom de stat est inconnu = ERROR
         if len(args) == 0 or stat_name not in OPERATIONS:
             print("ERROR")
             continue
- 
+
         # On récupère la fonction correspondante et on l'appelle
         result = OPERATIONS[stat_name](args)
         print(f"{stat_name} : {result}")
@@ -65,12 +66,14 @@ def ft_statistics(*args: Any, **kwargs: Any) -> None:
 
 def main():
     """Test ft_statistics with various inputs."""
-    ft_statistics(1, 42, 360, 11, 64, toto="mean", tutu="median", tata="quartile")
+    ft_statistics(1, 42, 360, 11, 64, toto="mean",
+                  tutu="median", tata="quartile")
     print("-----")
     ft_statistics(5, 75, 450, 18, 597, 27474, 48575, hello="std", world="var")
     print("-----")
     # kwargs inconnus = ERROR pour chacun
-    ft_statistics(5, 75, 450, 18, 597, 27474, 48575, ejfhhe="heheh", ejdjdejn="kdekem")
+    ft_statistics(5, 75, 450, 18, 597, 27474, 48575,
+                  ejfhhe="heheh", ejdjdejn="kdekem")
     print("-----")
     # pas de données = ERROR pour chacun
     ft_statistics(toto="mean", tutu="median", tata="quartile")

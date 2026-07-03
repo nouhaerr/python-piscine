@@ -12,7 +12,8 @@ def callLimit(limit: int):
         """Wrap the function to enforce the call limit"""
 
         def limit_function(*args: Any, **kwds: Any):
-            """Call the original function if limit not reached, else print error"""
+            """Call the original function if limit not reached,
+            else print error"""
             nonlocal count
 
             if count < limit:
