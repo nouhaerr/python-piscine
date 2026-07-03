@@ -15,7 +15,7 @@ def median(data: tuple) -> float:
     if n % 2 == 0:
         return (sorted_data[mid - 1] + sorted_data[mid]) / 2
     else:
-        return float(sorted_data[mid])
+        return sorted_data[mid]
 
 
 def quartile(data: tuple) -> float:
@@ -55,8 +55,10 @@ def ft_statistics(*args: Any, **kwargs: Any) -> None:
     }
     for stat_name in kwargs.values():
         # Si aucune donnée ou si le nom de stat est inconnu = ERROR
-        if len(args) == 0 or stat_name not in OPERATIONS:
+        if len(args) == 0:
             print("ERROR")
+            continue
+        if stat_name not in OPERATIONS:
             continue
 
         # On récupère la fonction correspondante et on l'appelle
